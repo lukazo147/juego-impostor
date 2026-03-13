@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostor Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div id="homeScreen" class="screen active">
+    <h1 class="title">¿CIVIL O<br>IMPOSTOR?</h1>
+    <p style="color: #94a3b8; margin-bottom: 20px;">Detecta al infiltrado antes de que sea tarde.</p>
+    <button class="mainBtn" onclick="goToSetup()">EMPEZAR PARTIDA</button>
+</div>
+
+<div id="setupScreen" class="screen">
+    <h2>Configuración</h2>
+    <input type="number" id="numPlayers" placeholder="Nº Jugadores (mín. 3)" min="3">
+    <input type="number" id="numImpostors" placeholder="Nº Impostores" min="1">
+    <select id="category">
+        <option value="">Temática...</option>
+        <option value="cine">🎬 Cine y TV</option>
+        <option value="vida">🏠 Vida diaria</option>
+        <option value="fauna">🌿 Fauna y Flora</option>
+        <option value="deportes">⚽ Deportes</option>
+        <option value="trabajos">💼 Trabajos</option>
+    </select>
+    <button class="mainBtn" onclick="createNameInputs()">Continuar</button>
+</div>
+
+<div id="namesScreen" class="screen">
+    <h2>Nombres</h2>
+    <div id="namesContainer" style="width: 100%; max-height: 300px; overflow-y: auto; padding-right: 5px;"></div>
+    <button class="mainBtn" onclick="startGame()">Iniciar</button>
+</div>
+
+<div id="revealScreen" class="screen">
+    <h2 id="playerNameTitle" style="color: #ef4444; font-weight: 800;"></h2>
+    <div id="roleDisplay" class="role-card">Presiona para ver tu rol</div>
+    <button class="mainBtn" id="viewRoleBtn" onclick="revealRole()">REVELAR ROL</button>
+    <button id="nextBtn" class="mainBtn hidden" onclick="nextPlayer()">LISTO</button>
+</div>
+
+<div id="startGameScreen" class="screen">
+    <h1 class="title" id="statusTitle">¡TODO LISTO!</h1>
+    <h2 id="statusSub">Discutan quién es el impostor...</h2>
+    <button id="roundBtn" class="mainBtn" onclick="goToVoting()">IR A VOTACIÓN</button>
+</div>
+
+<div id="votingScreen" class="screen">
+    <h2 style="margin-bottom: 5px;">Votación</h2>
+    <p id="votingTurn" style="color: #94a3b8; font-size: 0.9em;"></p>
+    <div id="votingOptions"></div>
+    <button id="confirmVoteBtn" class="mainBtn hidden" onclick="nextVote()">CONFIRMAR VOTO</button>
+</div>
+
+<div id="finalScreen" class="screen">
+    <h1 id="winnerText" class="title"></h1>
+    <div id="finalHistory" style="white-space: pre-line; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; width: 100%; font-size: 0.9em; margin-bottom: 20px;"></div>
+    
+    <button class="mainBtn" style="background: #22c55e;" onclick="quickStart()">PARTIDA RÁPIDA (Mismos nombres)</button>
+    
+    <button class="mainBtn" onclick="goToSetup()">CAMBIAR AJUSTES</button>
+</div>
+
+<div id="npcContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
